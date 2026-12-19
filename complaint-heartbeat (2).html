@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Complaint Heartbeat</title>
+<meta name="claude:search" content="Complaint Heartbeat is a demo police complaint tracker in English and Tamil. Citizens file complaints and follow six milestones; officers and admins update progress and delays. Light blue and navy dashboard style, simulated data only.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;800&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2447;--navy2:#19376d;--sky:#e6f1ff;--sky2:#b9d8ff;--bg:#f6f9fe;--card:#fff;--tx:#10213f;--mut:#5b6b86;--bd:#d9e4f4;--red:#c62f3f;--grn:#1d8f5a;--amb:#b7791f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky:#142a4d;--sky2:#2d5a9b;--bg:#071225;--card:#0f1f3a;--tx:#e8f0ff;--mut:#98a9c7;--bd:#22375b;--navy:#06142b}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.55 'Plus Jakarta Sans','Noto Sans Tamil',system-ui,sans-serif}
+a{color:inherit}h1,h2,h3{line-height:1.2;margin:0 0 .5em}h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800}h2{font-size:1.5rem}h3{font-size:1.05rem}
+html[lang=ta] body{line-height:1.7}html[lang=ta] h1,html[lang=ta] h2,html[lang=ta] h3{line-height:1.45}html[lang=ta] h1{font-size:clamp(1.8rem,4.5vw,2.8rem)}html[lang=ta] .hb span:first-child{width:170px}
+header{background:var(--navy);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav{max-width:1100px;margin:auto;display:flex;align-items:center;gap:6px;padding:10px 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.3px;margin-right:auto;cursor:pointer}
+.logo svg{width:42px;height:26px}.ecg{fill:none;stroke:#6fb4ff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;animation:beat 1.8s linear infinite}
+@keyframes beat{0%{stroke-dashoffset:90}60%,100%{stroke-dashoffset:-90}}
+nav a.n{color:#cfe3ff;text-decoration:none;padding:6px 10px;border-radius:8px;font-weight:600;font-size:14px}nav a.n:hover,nav a.on{background:var(--navy2);color:#fff}
+.lang{display:flex;border:1px solid #3b5a93;border-radius:8px;overflow:hidden}
+.lang button{background:none;border:0;color:#cfe3ff;padding:6px 11px;font-weight:600;font-size:13px;font-family:inherit;cursor:pointer}
+.lang button[aria-pressed=true]{background:#6fb4ff;color:#071a36}
+.lang button:focus-visible{outline:3px solid #6fb4ff;outline-offset:-3px}
+.menu{display:none;background:none;border:1px solid #3b5a93;color:#fff;border-radius:8px;padding:6px 10px;font-family:inherit}
+@media(max-width:760px){.menu{display:block}.links{display:none;width:100%;flex-direction:column}.links.open{display:flex}}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+main{max-width:1100px;margin:auto;padding:20px 16px 60px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:18px;padding:36px 24px;margin-bottom:22px;display:grid;gap:18px}
+.hero p{color:#cfe3ff;max-width:60ch}.tag{color:#8fc3ff;font-weight:600}
+.btn{display:inline-block;border:0;border-radius:10px;padding:10px 18px;font:600 14px inherit;font-family:inherit;cursor:pointer;background:#6fb4ff;color:#071a36;text-decoration:none}
+.btn.alt{background:transparent;border:1.5px solid var(--sky2);color:inherit}.btn.dk{background:var(--navy2);color:#fff}.btn.sm{padding:5px 10px;font-size:12px}.btn.red{background:var(--red);color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #6fb4ff;outline-offset:2px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.step{display:flex;gap:12px}.step i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--sky);color:var(--navy2);display:grid;place-items:center;font-style:normal;font-weight:800}
+label{display:block;font-weight:600;font-size:13px;margin:10px 0 4px}input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:9px;background:var(--card);color:var(--tx);font:inherit}
+textarea{min-height:90px}.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.bar{height:9px;border-radius:9px;background:var(--sky);overflow:hidden}.bar b{display:block;height:100%;background:linear-gradient(90deg,#4a90e2,#1b4f9c);border-radius:9px}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--sky);color:var(--navy2)}.pill.r{background:#fde4e7;color:var(--red)}.pill.g{background:#dff5ea;color:var(--grn)}.pill.a{background:#fdf0d5;color:var(--amb)}
+.kpi{font-size:1.9rem;font-weight:800}.mut{color:var(--mut);font-size:13px}
+.tl{list-style:none;margin:0;padding:0 0 0 8px;border-left:3px solid var(--sky2)}.tl li{position:relative;padding:0 0 14px 18px}.tl li:before{content:"";position:absolute;left:-13px;top:3px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--sky2)}
+.tl li.d:before{background:var(--grn);border-color:var(--grn)}.tl li.o:before{background:var(--red);border-color:var(--red)}.tl li.c:before{border-color:#4a90e2;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(74,144,226,.25)}}
+.warn{background:#fff7e0;color:#6b4a00;border:1px solid #f0d58a;border-radius:10px;padding:10px 12px;font-size:13px}
+.msg{background:var(--sky);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left}.sc{overflow-x:auto}
+.hb{display:flex;align-items:center;gap:8px;margin:6px 0}.hb span:first-child{width:130px;font-size:13px}.hb .bar{flex:1}
+@media(prefers-reduced-motion:reduce){.ecg,.tl li.c:before{animation:none}}
+</style></head><body>
+<header><nav>
+<div class="logo" onclick="location.hash='home'"><svg viewBox="0 0 60 36"><path class="ecg" d="M2 20h12l5-14 8 26 6-18 4 6h21"/></svg><span id="brand">COMPLAINT HEARTBEAT</span></div>
+<div class="lang" role="group" aria-label="Language / மொழி"><button type="button" data-l="en" aria-pressed="true" onclick="setLang('en')">English</button><button type="button" data-l="ta" aria-pressed="false" onclick="setLang('ta')">தமிழ்</button></div>
+<button class="menu" onclick="document.querySelector('.links').classList.toggle('open')" aria-label="Menu">Menu</button>
+<div class="links" id="nav"></div></nav></header>
+<main id="app"></main>
+<script>
+const DAY=864e5,S=['Complaint registered','Assigned to officer','Investigation','Evidence review','Action taken','Closed'],OFF=[0,2,7,14,21,28];
+const ST=['Central Station','Riverside Station','North Gate Station','Lakeview Station'],CAT=['Theft','Cyber crime','Harassment','Lost property','Traffic','Fraud','Noise / public nuisance'];
+const REASONS=['Awaiting forensic report','Witness unavailable','Court procedure pending','Additional evidence requested','Officer on mandatory leave'];
+const LV=[[0,'Station Head'],[2,'Circle / Sub-Division Officer'],[4,'District Supervisory Officer']];
+
+/* ===== Language support (English / Tamil) =====
+   Stored data always stays in English; t() translates only what is displayed. */
+let LANG='en';try{LANG=localStorage.getItem('ch_lang')||((navigator.language||'').toLowerCase().startsWith('ta')?'ta':'en')}catch(e){}
+if(LANG!='ta')LANG='en';
+const TA=Object.assign(Object.create(null),{
+'Complaint Heartbeat':'புகார் இதயத்துடிப்பு','COMPLAINT HEARTBEAT':'புகார் இதயத்துடிப்பு','Menu':'மெனு',
+'Home':'முகப்பு','Register Complaint':'புகார் பதிவு','Track Complaint':'புகாரைக் கண்காணி','About Us':'எங்களைப் பற்றி',
+'My Dashboard':'என் டாஷ்போர்டு','Officer Dashboard':'அதிகாரி டாஷ்போர்டு','Admin Dashboard':'நிர்வாகி டாஷ்போர்டு','Notifications':'அறிவிப்புகள்',
+'Log out ({n})':'வெளியேறு ({n})','Login':'உள்நுழை',
+/* home */
+'Every complaint gets a pulse. Silence becomes the alarm.':'ஒவ்வொரு புகாருக்கும் ஒரு நாடித்துடிப்பு உண்டு. மௌனமே எச்சரிக்கை மணி.',
+'Your Complaint. Your Right to Know.':'உங்கள் புகார். அறிந்துகொள்ளும் உங்கள் உரிமை.',
+'Complaint Heartbeat turns complaint tracking into a deadline-driven system: every stage has a date, every delay needs an approved reason, and missed deadlines escalate automatically to senior officers.':'புகார் இதயத்துடிப்பு, புகார் கண்காணிப்பை காலக்கெடு சார்ந்த அமைப்பாக மாற்றுகிறது: ஒவ்வொரு கட்டத்துக்கும் ஒரு தேதி உண்டு, ஒவ்வொரு தாமதத்துக்கும் அங்கீகரிக்கப்பட்ட காரணம் தேவை, தவறிய காலக்கெடுக்கள் தானாகவே மூத்த அதிகாரிகளுக்கு உயர்த்தப்படும்.',
+'Register a Complaint':'புகாரைப் பதிவு செய்க','Track Your Complaint':'உங்கள் புகாரைக் கண்காணிக்க','How a complaint moves':'புகார் எவ்வாறு நகர்கிறது',
+'Target: {x} · Deadline monitored':'இலக்கு: {x} · காலக்கெடு கண்காணிக்கப்படுகிறது','day {n}':'நாள் {n}','same day':'அதே நாள்',
+'Academic prototype.':'கல்விசார் முன்மாதிரி.',
+'Complaints are stored only in this browser with simulated data. Nothing is sent to the police, and no real police system is connected.':'புகார்கள் உருவகப்படுத்தப்பட்ட தரவுடன் இந்த உலாவியில் மட்டுமே சேமிக்கப்படுகின்றன. காவல்துறைக்கு எதுவும் அனுப்பப்படுவதில்லை; உண்மையான காவல் அமைப்பு எதனுடனும் இணைக்கப்படவில்லை.',
+/* stages */
+'Complaint registered':'புகார் பதிவு செய்யப்பட்டது','Assigned to officer':'அதிகாரிக்கு ஒதுக்கப்பட்டது','Investigation':'விசாரணை','Evidence review':'ஆதார மறுஆய்வு','Action taken':'நடவடிக்கை எடுக்கப்பட்டது','Closed':'முடிக்கப்பட்டது',
+/* stations, categories, reasons, levels */
+'Central Station':'மத்திய காவல் நிலையம்','Riverside Station':'ஆற்றங்கரை காவல் நிலையம்','North Gate Station':'வடக்கு வாயில் காவல் நிலையம்','Lakeview Station':'ஏரிக்கரை காவல் நிலையம்',
+'Theft':'திருட்டு','Cyber crime':'சைபர் குற்றம்','Harassment':'துன்புறுத்தல்','Lost property':'தொலைந்த பொருள்','Traffic':'போக்குவரத்து','Fraud':'மோசடி','Noise / public nuisance':'சத்தம் / பொது இடையூறு',
+'Awaiting forensic report':'தடயவியல் அறிக்கைக்காகக் காத்திருப்பு','Witness unavailable':'சாட்சி கிடைக்கவில்லை','Court procedure pending':'நீதிமன்ற நடைமுறை நிலுவையில்','Additional evidence requested':'கூடுதல் ஆதாரம் கோரப்பட்டுள்ளது','Officer on mandatory leave':'அதிகாரி கட்டாய விடுப்பில்',
+'Station Head':'நிலையத் தலைவர்','Circle / Sub-Division Officer':'வட்ட / உட்கோட்ட அதிகாரி','District Supervisory Officer':'மாவட்ட மேற்பார்வை அதிகாரி',
+/* demo subjects */
+'Bike stolen near market':'சந்தை அருகே பைக் திருட்டு','UPI fraud of Rs 12,000':'ரூ 12,000 UPI மோசடி','Neighbour harassment':'அண்டை வீட்டார் துன்புறுத்தல்','Fake job offer scam':'போலி வேலை வாய்ப்பு மோசடி','Lost wallet at bus stand':'பேருந்து நிலையத்தில் பணப்பை தொலைந்தது','Hit and run damage':'மோதிவிட்டு நிறுத்தாமல் சென்ற சேதம்','Loud late-night events':'இரவு நேர உரத்த நிகழ்வுகள்','Social media impersonation':'சமூக ஊடகத்தில் ஆள்மாறாட்டம்','Shop break-in':'கடை உடைப்பு',
+/* about */
+'About Complaint Heartbeat':'புகார் இதயத்துடிப்பு பற்றி','Purpose':'நோக்கம்',
+'Show how citizens can see progress, deadlines and delays on a complaint, and how supervisors are alerted when updates go silent.':'புகாரின் முன்னேற்றம், காலக்கெடு, தாமதங்களை பொதுமக்கள் எப்படிப் பார்க்கலாம் என்பதையும், புதுப்பிப்புகள் நின்றுபோனால் மேற்பார்வையாளர்களுக்கு எப்படி எச்சரிக்கை செல்கிறது என்பதையும் காட்டுவதே இதன் நோக்கம்.',
+'Demo vs real':'டெமோ vs உண்மை','Feature':'அம்சம்','Status':'நிலை','Database and login':'தரவுத்தளமும் உள்நுழைவும்','Simulated in your browser':'உங்கள் உலாவியில் உருவகப்படுத்தப்பட்டது','OTP':'OTP','Shown on screen (demo)':'திரையில் காட்டப்படுகிறது (டெமோ)','SMS / WhatsApp':'SMS / WhatsApp','Placeholders only':'மாதிரி இடங்கள் மட்டும்','Police systems':'காவல் அமைப்புகள்','Not connected':'இணைக்கப்படவில்லை',
+'Demo accounts':'டெமோ கணக்குகள்','Citizen':'பொதுமக்கள்','Officer':'அதிகாரி','Admin':'நிர்வாகி','Track demo complaint: CH-2026-1003 with code 482913':'டெமோ புகாரைக் காண: CH-2026-1003, குறியீடு 482913',
+/* register */
+'Register a complaint':'புகாரைப் பதிவு செய்க',
+'Prototype only: this complaint is saved in this browser and is not submitted to any police station.':'முன்மாதிரி மட்டுமே: இந்தப் புகார் இந்த உலாவியில் சேமிக்கப்படுகிறது; எந்தக் காவல் நிலையத்துக்கும் சமர்ப்பிக்கப்படாது.',
+'Citizen name':'புகார்தாரர் பெயர்','Mobile number':'மொபைல் எண்','Email address':'மின்னஞ்சல் முகவரி','Complaint category':'புகார் வகை','Police station':'காவல் நிலையம்','Date of incident':'சம்பவ தேதி','Complaint subject':'புகார் தலைப்பு','Detailed description':'விரிவான விளக்கம்','Submit complaint':'புகாரைச் சமர்ப்பி','10 digits':'10 இலக்கங்கள்',
+'Complaint registered (demo)':'புகார் பதிவு செய்யப்பட்டது (டெமோ)','Complaint ID:':'புகார் எண்:','Secure access code:':'பாதுகாப்பு அணுகல் குறியீடு:',
+'Save these now. The code is needed to track this complaint. Not sent to any police station.':'இவற்றை இப்போதே சேமித்துக் கொள்ளுங்கள். இந்தப் புகாரைக் கண்காணிக்க இந்தக் குறியீடு தேவை. எந்தக் காவல் நிலையத்துக்கும் அனுப்பப்படவில்லை.','Track it':'கண்காணிக்க',
+/* track + detail */
+'Track a complaint':'புகாரைக் கண்காணிக்க','Complaint ID':'புகார் எண்','Secure access code':'பாதுகாப்பு அணுகல் குறியீடு','6 digits':'6 இலக்கங்கள்','Track':'கண்காணி','Demo: CH-2026-1003 / 482913':'டெமோ: CH-2026-1003 / 482913',
+'No match. Check the complaint ID and 6-digit code.':'பொருத்தம் இல்லை. புகார் எண்ணையும் 6 இலக்கக் குறியீட்டையும் சரிபார்க்கவும்.',
+'Registered':'பதிவான தேதி','Assigned stage':'தற்போதைய கட்டம்','Expected completion':'எதிர்பார்க்கும் முடிவு','Officer’s latest update':'அதிகாரியின் சமீபத்திய புதுப்பிப்பு',
+'Delay reason: {r} · Revised date {d}':'தாமதக் காரணம்: {r} · திருத்திய தேதி {d}',
+'Overdue since {d}. No approved delay reason has been recorded.':'{d} முதல் தாமதம். அங்கீகரிக்கப்பட்ட தாமதக் காரணம் எதுவும் பதிவு செய்யப்படவில்லை.',
+'Progress timeline and deadlines':'முன்னேற்றக் காலவரிசையும் காலக்கெடுவும்','Done {d}':'முடிந்தது {d}','Overdue':'தாமதம்','Due {d}':'முடிவு தேதி {d}',' (revised from {d})':' ({d} இலிருந்து திருத்தப்பட்டது)','Approved delay: {r}':'அங்கீகரிக்கப்பட்ட தாமதம்: {r}',
+'Escalation history':'உயர்த்தல் வரலாறு','alerted {x}':'எச்சரிக்கை: {x}','No escalations. Deadlines are being met.':'உயர்த்தல்கள் இல்லை. காலக்கெடுக்கள் பின்பற்றப்படுகின்றன.',
+'Your response':'உங்கள் பதில்','Confirm update':'புதுப்பிப்பை உறுதிசெய்','Dispute update':'புதுப்பிப்பை மறுக்க','Request review':'மறுஆய்வு கோரு','Closure feedback':'முடிவுக் கருத்து','Submit feedback':'கருத்தைச் சமர்ப்பி','Updates':'புதுப்பிப்புகள்',
+'Confirm':'உறுதிப்படுத்தல்','Dispute':'மறுப்பு','Review request':'மறுஆய்வு கோரிக்கை',
+'Confirmed latest update':'சமீபத்திய புதுப்பிப்பை உறுதிசெய்தார்','Disputed latest update':'சமீபத்திய புதுப்பிப்பை மறுத்தார்','Review requested':'மறுஆய்வு கோரப்பட்டது','Resolved, thank you (4/5)':'தீர்வு கிடைத்தது, நன்றி (4/5)','Update does not match what I was told.':'புதுப்பிப்பு எனக்குச் சொல்லப்பட்டதுடன் பொருந்தவில்லை.',
+'Complaint registered in the prototype.':'முன்மாதிரியில் புகார் பதிவு செய்யப்பட்டது.','Assigned and initial review completed.':'ஒதுக்கீடும் ஆரம்ப மறுஆய்வும் முடிந்தது.','System':'அமைப்பு','Monitor':'கண்காணிப்பு','Demo clock':'டெமோ கடிகாரம்',
+/* login */
+'OTP verification':'OTP சரிபார்ப்பு','Demo OTP (a real SMS gateway would send this):':'டெமோ OTP (உண்மையான SMS வழி இதை அனுப்பும்):','Enter 6-digit OTP':'6 இலக்க OTP-ஐ உள்ளிடுக','Verify and continue':'சரிபார்த்து தொடர்க',
+'Email':'மின்னஞ்சல்','Password':'கடவுச்சொல்','Continue':'தொடர்க','Citizen, officer and admin accounts: see About Us.':'பொதுமக்கள், அதிகாரி, நிர்வாகி கணக்குகள்: "எங்களைப் பற்றி" பக்கத்தைப் பார்க்கவும்.',
+'Citizen registration':'பொதுமக்கள் பதிவு','Name':'பெயர்','Password (8+ characters)':'கடவுச்சொல் (8+ எழுத்துகள்)','Create account':'கணக்கை உருவாக்கு',
+'Incorrect email or password.':'மின்னஞ்சல் அல்லது கடவுச்சொல் தவறானது.','That email is already registered.':'இந்த மின்னஞ்சல் ஏற்கெனவே பதிவு செய்யப்பட்டுள்ளது.','Incorrect OTP.':'OTP தவறானது.',
+'citizen':'பொதுமக்கள்','officer':'அதிகாரி','admin':'நிர்வாகி',
+/* dashboards */
+'Welcome, {n}':'வணக்கம், {n}','Your complaints':'உங்கள் புகார்கள்','Delayed':'தாமதமானவை','View details':'விவரங்களைக் காண்க','No complaints yet. Register one to start.':'இன்னும் புகார்கள் இல்லை. தொடங்க ஒன்றைப் பதிவு செய்யுங்கள்.','due {d}':'முடிவு {d}',
+'Officer dashboard':'அதிகாரி டாஷ்போர்டு','Assigned':'ஒதுக்கப்பட்டவை','Pending':'நிலுவையில்','Action':'நடவடிக்கை','Add progress note only':'முன்னேற்றக் குறிப்பை மட்டும் சேர்','Complete current milestone':'தற்போதைய கட்டத்தை முடி','Progress description':'முன்னேற்ற விவரம்','Approved delay reason':'அங்கீகரிக்கப்பட்ட தாமதக் காரணம்','None':'எதுவுமில்லை','Revised expected date':'திருத்திய எதிர்பார்ப்புத் தேதி','Save update':'புதுப்பிப்பைச் சேமி','No pending complaints.':'நிலுவையில் புகார்கள் இல்லை.',
+'Supervisor dashboard':'மேற்பார்வையாளர் டாஷ்போர்டு','Run deadline monitor':'காலக்கெடு கண்காணிப்பை இயக்கு','Advance demo clock +1 day':'டெமோ கடிகாரத்தை +1 நாள் முன்னேற்று','Simulated date:':'உருவகப்படுத்திய தேதி:',
+'Total complaints':'மொத்த புகார்கள்','Resolved':'தீர்க்கப்பட்டவை','Overdue milestones':'தாமதமான கட்டங்கள்','Citizen confirmations':'பொதுமக்கள் உறுதிப்படுத்தல்கள்','Citizen disputes':'பொதுமக்கள் மறுப்புகள்','On-time updates':'நேரத்தில் புதுப்பிப்புகள்','Overall heartbeat':'ஒட்டுமொத்த இதயத்துடிப்பு',
+'Station Heartbeat Score (0–100)':'நிலைய இதயத்துடிப்பு மதிப்பெண் (0–100)','Score = on-time milestones (50%), no overdue open complaints (35%), confirm vs dispute (15%).':'மதிப்பெண் = நேரத்தில் முடிந்த கட்டங்கள் (50%), தாமதமில்லாத திறந்த புகார்கள் (35%), உறுதி vs மறுப்பு (15%).',
+'Complaints by category':'வகை வாரியாக புகார்கள்','Status mix':'நிலை கலவை','In progress':'நடைபெறுகிறது','Escalations':'உயர்த்தல்கள்','Time-stamped activity log':'நேர முத்திரையிட்ட செயல்பாட்டுப் பதிவு',
+'In progress: {s}':'நடைபெறுகிறது: {s}','Delayed: {s}':'தாமதம்: {s}',
+/* notifications */
+'SMS and WhatsApp gateways are placeholders. Messages below are simulated and are not sent.':'SMS, WhatsApp வழிகள் மாதிரி இடங்களே. கீழுள்ள செய்திகள் உருவகப்படுத்தப்பட்டவை; அனுப்பப்படவில்லை.','No notifications yet.':'இன்னும் அறிவிப்புகள் இல்லை.','Integration placeholders':'இணைப்பு மாதிரி இடங்கள்','SMS gateway API key':'SMS வழி API விசை','WhatsApp Business token':'WhatsApp Business டோக்கன்','Not connected (demo)':'இணைக்கப்படவில்லை (டெமோ)',
+'Registration':'பதிவு','Status update':'நிலை புதுப்பிப்பு','Deadline reminder':'காலக்கெடு நினைவூட்டல்','Delay':'தாமதம்','Escalation':'உயர்த்தல்','Closure':'முடிவு',
+'SMS · WhatsApp · Email (simulated)':'SMS · WhatsApp · மின்னஞ்சல் (உருவகப்படுத்தப்பட்டது)',
+/* activity log fixed phrases */
+'Logged out':'வெளியேறினார்','Citizen account created':'பொதுமக்கள் கணக்கு உருவாக்கப்பட்டது','Demo data seeded':'டெமோ தரவு உருவாக்கப்பட்டது','Advanced simulated date by 1 day':'உருவகத் தேதி 1 நாள் முன்னேற்றப்பட்டது',
+'Complaint closed. Please share feedback.':'புகார் முடிக்கப்பட்டது. தயவுசெய்து கருத்தைப் பகிருங்கள்.','New progress note added.':'புதிய முன்னேற்றக் குறிப்பு சேர்க்கப்பட்டது.'
+});
+/* patterns for generated messages and log lines ($1.. = captured parts; stage names, levels and dates inside are translated too) */
+const PAT=[
+[/^Complaint (\S+) registered \(demo\)\. Keep your access code safe\.$/,'புகார் $1 பதிவு செய்யப்பட்டது (டெமோ). உங்கள் அணுகல் குறியீட்டைப் பாதுகாப்பாக வைத்திருங்கள்.'],
+[/^Milestone "(.+)" is due (.+)\.$/,'கட்டம் "$1" $2 அன்று முடிய வேண்டும்.'],
+[/^Milestone "(.+)" missed its deadline of (.+)\.$/,'கட்டம் "$1" $2 என்ற காலக்கெடுவைத் தவறவிட்டது.'],
+[/^Escalated to (.+)\.$/,'உயர்த்தப்பட்டது: $1.'],
+[/^Delay approved: (.+)\. Revised date (.+)\.$/,'தாமதம் அங்கீகரிக்கப்பட்டது: $1. திருத்திய தேதி $2.'],
+[/^Moved to: (.+)$/,'அடுத்த கட்டம்: $1'],
+[/^(.+) recorded; supervisor informed\.$/,'$1 பதிவு செய்யப்பட்டது; மேற்பார்வையாளருக்குத் தெரிவிக்கப்பட்டது.'],
+[/^Registered (\S+)$/,'$1 பதிவு செய்யப்பட்டது'],
+[/^Updated (\S+)$/,'$1 புதுப்பிக்கப்பட்டது'],
+[/^Logged in as (\w+)$/,'$1 ஆக உள்நுழைந்தார்'],
+[/^Deadline scan run: (\d+) new alerts$/,'காலக்கெடு ஸ்கேன் இயக்கப்பட்டது: $1 புதிய எச்சரிக்கைகள்'],
+[/^Escalated (\S+) to (.+)$/,'$1 உயர்த்தப்பட்டது: $2'],
+[/^Viewed (\S+)$/,'$1 பார்வையிடப்பட்டது'],
+[/^(Confirm|Dispute|Review request|Closure feedback) on (\S+)$/,'$2 மீது $1']
+];
+const loc=()=>LANG=='ta'?'ta-IN':undefined;
+const DL=/^(\d{1,2} [A-Za-z]{3,9}\.? \d{4}|[A-Za-z]{3,9}\.? \d{1,2}, \d{4})$/;
+const arg=v=>TA[v]||(DL.test(v)&&!isNaN(Date.parse(v))?fmt(Date.parse(v)):v);
+function t(s){if(LANG!='ta'||typeof s!='string')return s;if(TA[s])return TA[s];for(const[r,p]of PAT){const m=s.match(r);if(m)return p.replace(/\$(\d)/g,(x,i)=>arg(m[i]))}return s}
+const tf=(s,v)=>t(s).replace(/\{(\w+)\}/g,(m,k)=>v&&k in v?v[k]:m);
+function applyLang(){document.documentElement.lang=LANG;document.title=t('Complaint Heartbeat');$('#brand').textContent=t('COMPLAINT HEARTBEAT');const m=document.querySelector('.menu');m.textContent=t('Menu');m.setAttribute('aria-label',t('Menu'));document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==LANG))}
+function setLang(l){if(l==LANG)return;LANG=l;try{localStorage.setItem('ch_lang',l)}catch(e){}if(db)route();else applyLang()}
+/* ===== end language support ===== */
+
+function say(m){let b=document.getElementById('toast');if(!b){b=document.createElement('div');b.id='toast';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0b2447;color:#fff;padding:12px 18px;border-radius:12px;font:600 14px system-ui,sans-serif;z-index:9999;max-width:90%;box-shadow:0 6px 20px rgba(0,0,0,.25)';document.body.appendChild(b)}b.textContent=m;b.style.display='block';clearTimeout(b._t);b._t=setTimeout(()=>b.style.display='none',3500)}
+let db,sess=null,pend=null,tracked=null,otp=null;
+const $=s=>document.querySelector(s),H=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const now=()=>Date.now()+(db.off||0)*DAY,fmt=d=>new Date(d).toLocaleDateString(loc(),{day:'numeric',month:'short',year:'numeric'}),ft=d=>new Date(d).toLocaleString(loc(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const save=()=>{try{localStorage.setItem('ch_db',JSON.stringify(db))}catch(e){}};
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s+'|ch-demo')))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const log=(who,act)=>db.log.unshift({t:now(),who,act});
+const addN=(c,type,msg)=>db.notifs.unshift({t:now(),email:c.email,id:c.id,type,msg,ch:'SMS · WhatsApp · Email (simulated)'});
+const cur=c=>c.ms[c.done],closed=c=>c.done>=6,over=c=>!closed(c)&&cur(c).due<now();
+const status=c=>closed(c)?t('Closed'):over(c)?tf('Delayed: {s}',{s:t(S[c.done])}):tf('In progress: {s}',{s:t(S[c.done])});
+function mk(i,name,cat,st,subj,ago,done,email,late){const t0=Date.now()-ago*DAY;const ms=OFF.map((o,k)=>({n:S[k],due:t0+o*DAY,done:k<done,doneAt:k<done?t0+o*DAY+(late&&k==late?3*DAY:-0.2*DAY):null}));
+return{id:'CH-2026-'+(1000+i),code:String(482910+i),name,mobile:'98765'+(10000+i*37),email:email||('citizen'+i+'@mail.test'),cat,station:st,subj,desc:'Demo complaint text for '+subj.toLowerCase()+'. Simulated data only.',incident:t0-2*DAY,created:t0,done,ms,updates:[{t:t0,by:'System',text:'Complaint registered in the prototype.'}].concat(done>1?[{t:t0+2*DAY,by:'Officer',text:'Assigned and initial review completed.'}]:[]),esc:[],fb:[]}}
+async function init(){try{db=JSON.parse(localStorage.getItem('ch_db'))}catch(e){}
+if(!db){const P=async(n,e,r,p,st)=>({name:n,email:e,role:r,pw:await sha(p),station:st,mobile:'9000000000'});
+db={off:0,notifs:[],log:[],users:[await P('Demo Citizen','citizen@demo.test','citizen','Citizen@123'),await P('Insp. Rao','officer@demo.test','officer','Officer@123',ST[0]),await P('Supt. Mehta','admin@demo.test','admin','Admin@123')],c:[]};
+const d=[['Asha K','Theft',0,'Bike stolen near market',40,6],['Ravi S','Cyber crime',1,'UPI fraud of Rs 12,000',30,6],['Demo Citizen','Harassment',0,'Neighbour harassment',25,4,'citizen@demo.test'],['Demo Citizen','Fraud',0,'Fake job offer scam',18,3,'citizen@demo.test'],['Meena P','Lost property',2,'Lost wallet at bus stand',12,2],['Imran A','Traffic',3,'Hit and run damage',9,2],['Demo Citizen','Noise / public nuisance',0,'Loud late-night events',6,3,'citizen@demo.test'],['Lata D','Cyber crime',1,'Social media impersonation',3,1],['Joseph T','Theft',0,'Shop break-in',1,1]];
+d.forEach((x,i)=>db.c.push(mk(i,x[0],x[1],ST[x[2]],x[3],x[4],x[5],x[6],i==1?2:i==0?0:0)));
+db.c[0].ms.forEach((m,k)=>{if(k==2)m.doneAt=m.due+2*DAY});db.c[0].fb.push({t:Date.now()-20*DAY,type:'Closure feedback',text:'Resolved, thank you (4/5)'});db.c[1].fb.push({t:Date.now()-5*DAY,type:'Dispute',text:'Update does not match what I was told.'});db.c[5].fb.push({t:Date.now()-2*DAY,type:'Confirm',text:'Confirmed latest update'});
+db.c[3].ms[3].delay={reason:'Awaiting forensic report',revised:Date.now()+3*DAY};db.c[3].ms[3].orig=db.c[3].ms[3].due;db.c[3].ms[3].due=Date.now()+3*DAY;
+monitor(true);log('System','Demo data seeded');save()}
+try{sess=JSON.parse(localStorage.getItem('ch_sess'))}catch(e){}
+route()}
+function monitor(q){let n=0;db.c.forEach(c=>{if(closed(c))return;const m=cur(c);const dl=(m.due-now())/DAY;if(dl>0&&dl<=1&&!m.rem){m.rem=1;addN(c,'Deadline reminder',`Milestone "${m.n}" is due ${fmt(m.due)}.`);n++}
+if(over(c)){const d=Math.floor((now()-m.due)/DAY);if(!m.dn){m.dn=1;addN(c,'Delay',`Milestone "${m.n}" missed its deadline of ${fmt(m.due)}.`);n++}
+LV.forEach((l,i)=>{if(d>=l[0]&&!c.esc.some(e=>e.lv==i&&e.ms==c.done)){c.esc.push({lv:i,ms:c.done,to:l[1],t:now()});addN(c,'Escalation','Escalated to '+l[1]+'.');log('Monitor','Escalated '+c.id+' to '+l[1]);n++}})}});
+if(!q){log('Monitor','Deadline scan run: '+n+' new alerts');save();route()}return n}
+function advance(){db.off=(db.off||0)+1;log('Demo clock','Advanced simulated date by 1 day');monitor()}
+const can=r=>sess&&(sess.role==r||sess.role=='admin'&&r=='officer');
+function setNav(){const h=location.hash.slice(1)||'home';const L=[['home','Home'],['register','Register Complaint'],['track','Track Complaint'],['about','About Us']];
+if(sess){L.push([sess.role=='citizen'?'dash':sess.role,sess.role=='citizen'?'My Dashboard':sess.role=='officer'?'Officer Dashboard':'Admin Dashboard'],['notifs','Notifications']);}
+$('#nav').innerHTML=L.map(l=>`<a class="n ${h==l[0]?'on':''}" href="#${l[0]}">${t(l[1])}</a>`).join('')+(sess?`<a class="n" href="#" onclick="return F.out()">${tf('Log out ({n})',{n:H(sess.name)})}</a>`:`<a class="n ${h=='login'?'on':''}" href="#login">${t('Login')}</a>`);$('#nav').classList.remove('open')}
+const V={};
+V.home=()=>`<section class="hero"><div class="tag">${t('Every complaint gets a pulse. Silence becomes the alarm.')}</div><h1>${t('Your Complaint. Your Right to Know.')}</h1><p>${t('Complaint Heartbeat turns complaint tracking into a deadline-driven system: every stage has a date, every delay needs an approved reason, and missed deadlines escalate automatically to senior officers.')}</p><div><a class="btn" href="#register">${t('Register a Complaint')}</a> <a class="btn alt" href="#track">${t('Track Your Complaint')}</a></div></section>
+<h2>${t('How a complaint moves')}</h2><div class="grid">${S.map((s,i)=>`<div class="card step"><i>${i+1}</i><div><h3>${t(s)}</h3><span class="mut">${tf('Target: {x} · Deadline monitored',{x:i?tf('day {n}',{n:OFF[i]}):t('same day')})}</span></div></div>`).join('')}</div>
+<p class="warn" style="margin-top:20px"><b>${t('Academic prototype.')}</b> ${t('Complaints are stored only in this browser with simulated data. Nothing is sent to the police, and no real police system is connected.')}</p>`;
+V.about=()=>`<h2>${t('About Complaint Heartbeat')}</h2><div class="grid g2"><div class="card"><h3>${t('Purpose')}</h3><p>${t('Show how citizens can see progress, deadlines and delays on a complaint, and how supervisors are alerted when updates go silent.')}</p></div><div class="card"><h3>${t('Demo vs real')}</h3><table><tr><th>${t('Feature')}</th><th>${t('Status')}</th></tr><tr><td>${t('Database and login')}</td><td>${t('Simulated in your browser')}</td></tr><tr><td>${t('OTP')}</td><td>${t('Shown on screen (demo)')}</td></tr><tr><td>${t('SMS / WhatsApp')}</td><td>${t('Placeholders only')}</td></tr><tr><td>${t('Police systems')}</td><td>${t('Not connected')}</td></tr></table></div></div>
+<div class="card" style="margin-top:14px"><h3>${t('Demo accounts')}</h3><p class="mut">${t('Citizen')}: citizen@demo.test / Citizen@123<br>${t('Officer')}: officer@demo.test / Officer@123<br>${t('Admin')}: admin@demo.test / Admin@123<br>${t('Track demo complaint: CH-2026-1003 with code 482913')}</p></div>`;
+const opts=a=>a.map(x=>`<option value="${H(x)}">${H(t(x))}</option>`).join('');
+V.register=()=>`<h2>${t('Register a complaint')}</h2><p class="warn">${t('Prototype only: this complaint is saved in this browser and is not submitted to any police station.')}</p><form class="card" onsubmit="return F.reg(event)" id="rf"><div class="row"><div><label>${t('Citizen name')}</label><input name="name" required value="${H(sess?.name||'')}"></div><div><label>${t('Mobile number')}</label><input name="mobile" required pattern="[0-9]{10}" title="${t('10 digits')}" value="${H(sess?.mobile||'')}"></div><div><label>${t('Email address')}</label><input name="email" type="email" required value="${H(sess?.email||'')}"></div><div><label>${t('Complaint category')}</label><select name="cat">${opts(CAT)}</select></div><div><label>${t('Police station')}</label><select name="st">${opts(ST)}</select></div><div><label>${t('Date of incident')}</label><input name="inc" type="date" required max="${new Date().toISOString().slice(0,10)}"></div></div><label>${t('Complaint subject')}</label><input name="subj" required maxlength="100"><label>${t('Detailed description')}</label><textarea name="desc" required></textarea><p><button class="btn dk">${t('Submit complaint')}</button></p></form><div id="res"></div>`;
+V.track=()=>`<h2>${t('Track a complaint')}</h2><form class="card row" onsubmit="return F.trk(event)"><div><label>${t('Complaint ID')}</label><input name="id" required placeholder="CH-2026-1003" value="${H(tracked?.id||'')}"></div><div><label>${t('Secure access code')}</label><input name="code" required pattern="[0-9]{6}" placeholder="${t('6 digits')}"></div><div style="align-self:end"><button class="btn dk">${t('Track')}</button></div></form><p class="mut">${t('Demo: CH-2026-1003 / 482913')}</p><div id="det">${tracked?detail(tracked):''}</div>`;
+function detail(c){const m=cur(c),o=over(c),last=c.updates[c.updates.length-1];return`<div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><div><h2 style="margin:0">${H(t(c.subj))}</h2><span class="mut">${c.id} · ${H(t(c.cat))} · ${H(t(c.station))}</span></div><span class="pill ${closed(c)?'g':o?'r':''}">${H(status(c))}</span></div>
+<div class="bar" style="margin:14px 0"><b style="width:${c.done/6*100}%"></b></div>
+<div class="grid"><div><span class="mut">${t('Registered')}</span><br><b>${fmt(c.created)}</b></div><div><span class="mut">${t('Assigned stage')}</span><br><b>${closed(c)?t('Closed'):t(S[c.done])}</b></div><div><span class="mut">${t('Expected completion')}</span><br><b>${fmt(c.ms[5].due)}</b></div></div>
+<div class="msg"><b>${t('Officer’s latest update')}</b> (${ft(last.t)}): ${H(t(last.text))}</div>
+${o&&m.delay?`<div class="warn">${tf('Delay reason: {r} · Revised date {d}',{r:H(t(m.delay.reason)),d:fmt(m.delay.revised)})}</div>`:o?`<div class="warn" style="background:#fde4e7;color:var(--red);border-color:#f1b3ba">${tf('Overdue since {d}. No approved delay reason has been recorded.',{d:fmt(m.due)})}</div>`:''}</div>
+<div class="grid g2" style="margin-top:14px"><div class="card"><h3>${t('Progress timeline and deadlines')}</h3><ul class="tl">${c.ms.map((x,k)=>{const od=!x.done&&x.due<now();return`<li class="${x.done?'d':od?'o':k==c.done?'c':''}"><b>${t(x.n)}</b> ${x.done?'<span class="pill g">'+tf('Done {d}',{d:fmt(x.doneAt)})+'</span>':od?'<span class="pill r">'+t('Overdue')+'</span>':''}<br><span class="mut">${tf('Due {d}',{d:fmt(x.due)})}${x.orig?tf(' (revised from {d})',{d:fmt(x.orig)}):''}</span>${x.delay?`<br><span class="pill a">${tf('Approved delay: {r}',{r:H(t(x.delay.reason))})}</span>`:''}</li>`}).join('')}</ul></div>
+<div class="card"><h3>${t('Escalation history')}</h3>${c.esc.length?c.esc.map(e=>`<div class="msg">${ft(e.t)}: ${tf('alerted {x}',{x:'<b>'+H(t(e.to))+'</b>'})} (${H(t(S[e.ms]))})</div>`).join(''):`<p class="mut">${t('No escalations. Deadlines are being met.')}</p>`}<h3 style="margin-top:14px">${t('Your response')}</h3><button class="btn sm dk" onclick="F.fb('${c.id}','Confirm')">${t('Confirm update')}</button> <button class="btn sm red" onclick="F.fb('${c.id}','Dispute')">${t('Dispute update')}</button> <button class="btn sm alt" style="color:inherit" onclick="F.fb('${c.id}','Review request')">${t('Request review')}</button>
+${closed(c)?`<label>${t('Closure feedback')}</label><textarea id="cf" style="min-height:60px"></textarea><button class="btn sm dk" onclick="F.fb('${c.id}','Closure feedback',document.getElementById('cf').value)">${t('Submit feedback')}</button>`:''}${c.fb.map(f=>`<div class="msg">${ft(f.t)} · <b>${t(f.type)}</b> ${H(t(f.text))}</div>`).join('')}</div></div>
+<div class="card" style="margin-top:14px"><h3>${t('Updates')}</h3>${c.updates.slice().reverse().map(u=>`<div class="msg">${ft(u.t)} · ${H(t(u.by))}: ${H(t(u.text))}</div>`).join('')}</div>`}
+V.login=()=>pend?`<h2>${t('OTP verification')}</h2><form class="card" style="max-width:420px" onsubmit="return F.otp(event)"><p class="msg">${t('Demo OTP (a real SMS gateway would send this):')} <b>${otp}</b></p><label>${t('Enter 6-digit OTP')}</label><input name="o" required pattern="[0-9]{6}" inputmode="numeric"><p><button class="btn dk">${t('Verify and continue')}</button></p></form>`:
+`<div class="grid g2"><form class="card" onsubmit="return F.login(event)"><h2>${t('Login')}</h2><label>${t('Email')}</label><input name="e" type="email" required><label>${t('Password')}</label><input name="p" type="password" required><p><button class="btn dk">${t('Continue')}</button></p><p class="mut">${t('Citizen, officer and admin accounts: see About Us.')}</p></form>
+<form class="card" onsubmit="return F.sign(event)"><h2>${t('Citizen registration')}</h2><label>${t('Name')}</label><input name="n" required><label>${t('Email')}</label><input name="e" type="email" required><label>${t('Mobile number')}</label><input name="m" required pattern="[0-9]{10}"><label>${t('Password (8+ characters)')}</label><input name="p" type="password" minlength="8" required><p><button class="btn dk">${t('Create account')}</button></p></form></div>`;
+const mine=()=>db.c.filter(c=>c.email==sess.email);
+const row=(c,act)=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${H(t(c.subj))}</b><span class="pill ${closed(c)?'g':over(c)?'r':''}">${H(status(c))}</span></div><div class="mut">${c.id} · ${H(t(c.station))} · ${closed(c)?'—':tf('due {d}',{d:fmt(cur(c).due)})}</div><div class="bar" style="margin:8px 0"><b style="width:${c.done/6*100}%"></b></div>${act}</div>`;
+V.dash=()=>{if(!sess||sess.role!='citizen')return V.login();const l=mine();return`<h2>${tf('Welcome, {n}',{n:H(sess.name)})}</h2><div class="grid"><div class="card"><div class="kpi">${l.length}</div>${t('Your complaints')}</div><div class="card"><div class="kpi">${l.filter(over).length}</div>${t('Delayed')}</div><div class="card"><div class="kpi">${l.filter(closed).length}</div>${t('Closed')}</div></div><p><a class="btn dk" href="#register">${t('Register a complaint')}</a></p><div class="grid g2">${l.map(c=>row(c,`<button class="btn sm dk" onclick="F.open('${c.id}')">${t('View details')}</button>`)).join('')||`<p class="mut">${t('No complaints yet. Register one to start.')}</p>`}</div>`};
+V.officer=()=>{if(!can('officer'))return V.login();const l=db.c.filter(c=>sess.role=='admin'||c.station==sess.station);const op=l.filter(c=>!closed(c));
+return`<h2>${t('Officer dashboard')} ${sess.station?'· '+H(t(sess.station)):''}</h2><div class="grid"><div class="card"><div class="kpi">${l.length}</div>${t('Assigned')}</div><div class="card"><div class="kpi">${op.length}</div>${t('Pending')}</div><div class="card"><div class="kpi" style="color:var(--red)">${op.filter(over).length}</div>${t('Overdue')}</div></div><div class="grid g2" style="margin-top:14px">${op.map(c=>`<div class="card"><b>${H(t(c.subj))}</b> <span class="pill ${over(c)?'r':''}">${H(status(c))}</span><div class="mut">${c.id} · ${tf('due {d}',{d:fmt(cur(c).due)})}</div><form onsubmit="return F.upd(event,'${c.id}')"><label>${t('Action')}</label><select name="a"><option value="n">${t('Add progress note only')}</option><option value="m">${t('Complete current milestone')}</option></select><label>${t('Progress description')}</label><textarea name="t" required style="min-height:60px"></textarea><div class="row"><div><label>${t('Approved delay reason')}</label><select name="r"><option value="">${t('None')}</option>${opts(REASONS)}</select></div><div><label>${t('Revised expected date')}</label><input type="date" name="d"></div></div><p><button class="btn sm dk">${t('Save update')}</button></p></form></div>`).join('')||`<p class="mut">${t('No pending complaints.')}</p>`}</div>`};
+const pct=(a,b)=>b?Math.round(a/b*100):100;
+function score(l){let dn=0,ot=0;l.forEach(c=>c.ms.forEach(m=>{if(m.done){dn++;if(m.doneAt<=m.due+DAY*0.01||m.orig)ot++}}));const op=l.filter(c=>!closed(c)),fb=l.flatMap(c=>c.fb),cf=fb.filter(f=>f.type=='Confirm').length,ds=fb.filter(f=>f.type=='Dispute').length;
+const s=Math.max(0,Math.round(pct(ot,dn)*.5+(100-pct(op.filter(over).length,op.length))*.35+pct(cf,cf+ds)*.15));return{s,ot:pct(ot,dn),cf,ds}}
+const bar=(l,v,max,col)=>`<div class="hb"><span>${H(l)}</span><div class="bar"><b style="width:${pct(v,max)}%;${col?'background:'+col:''}"></b></div><b>${v}</b></div>`;
+V.admin=()=>{if(!sess||sess.role!='admin')return V.login();const a=score(db.c),op=db.c.filter(c=>!closed(c)),od=op.filter(over);const sc=ST.map(s=>[s,score(db.c.filter(c=>c.station==s)).s]);
+return`<h2>${t('Supervisor dashboard')}</h2><p><button class="btn dk" onclick="monitor()">${t('Run deadline monitor')}</button> <button class="btn alt" style="color:inherit" onclick="advance()">${t('Advance demo clock +1 day')}</button> <span class="mut">${t('Simulated date:')} ${fmt(now())}</span></p>
+<div class="grid">${[['Total complaints',db.c.length],['Pending',op.length],['Resolved',db.c.length-op.length],['Overdue milestones',od.length],['Citizen confirmations',a.cf],['Citizen disputes',a.ds],['On-time updates',a.ot+'%'],['Overall heartbeat',a.s]].map(k=>`<div class="card"><div class="kpi">${k[1]}</div>${t(k[0])}</div>`).join('')}</div>
+<div class="grid g2" style="margin-top:14px"><div class="card"><h3>${t('Station Heartbeat Score (0–100)')}</h3>${sc.map(x=>bar(t(x[0]),x[1],100,x[1]<60?'var(--red)':'')).join('')}<p class="mut">${t('Score = on-time milestones (50%), no overdue open complaints (35%), confirm vs dispute (15%).')}</p></div>
+<div class="card"><h3>${t('Complaints by category')}</h3>${CAT.map(c=>bar(t(c),db.c.filter(x=>x.cat==c).length,db.c.length)).join('')}</div>
+<div class="card"><h3>${t('Status mix')}</h3>${bar(t('In progress'),op.length-od.length,db.c.length)}${bar(t('Delayed'),od.length,db.c.length,'var(--red)')}${bar(t('Closed'),db.c.length-op.length,db.c.length,'var(--grn)')}</div>
+<div class="card"><h3>${t('Escalations')}</h3><div class="sc"><table>${db.c.flatMap(c=>c.esc.map(e=>[e.t,c.id,e.to])).sort((x,y)=>y[0]-x[0]).slice(0,8).map(e=>`<tr><td>${ft(e[0])}</td><td>${e[1]}</td><td>${H(t(e[2]))}</td></tr>`).join('')||`<tr><td>${t('None')}</td></tr>`}</table></div></div></div>
+<div class="card" style="margin-top:14px"><h3>${t('Time-stamped activity log')}</h3><div class="sc"><table>${db.log.slice(0,12).map(l=>`<tr><td>${ft(l.t)}</td><td>${H(t(l.who))}</td><td>${H(t(l.act))}</td></tr>`).join('')}</table></div></div>`};
+V.notifs=()=>{if(!sess)return V.login();const l=db.notifs.filter(n=>sess.role!='citizen'||n.email==sess.email).slice(0,30);const ic={'Registration':'✅','Status update':'🔔','Deadline reminder':'⏰','Delay':'⚠️','Escalation':'🚨','Closure':'🏁'};
+return`<h2>${t('Notifications')}</h2><p class="warn">${t('SMS and WhatsApp gateways are placeholders. Messages below are simulated and are not sent.')}</p><div class="grid g2"><div>${l.map(n=>`<div class="card" style="margin-bottom:10px">${ic[n.type]||'🔔'} <b>${t(n.type)}</b> <span class="mut">${n.id} · ${ft(n.t)}</span><br>${H(t(n.msg))}<br><span class="mut">${t(n.ch)}</span></div>`).join('')||`<p class="mut">${t('No notifications yet.')}</p>`}</div><div class="card"><h3>${t('Integration placeholders')}</h3><label>${t('SMS gateway API key')}</label><input disabled placeholder="${t('Not connected (demo)')}"><label>${t('WhatsApp Business token')}</label><input disabled placeholder="${t('Not connected (demo)')}"></div></div>`};
+const F={reg(e){e.preventDefault();const f=new FormData(e.target);let id;do{id='CH-2026-'+(10000+Math.floor(Math.random()*89999))}while(db.c.some(c=>c.id==id));const code=String(100000+Math.floor(Math.random()*899999)),t0=Date.now();
+const c={id,code,name:f.get('name'),mobile:f.get('mobile'),email:f.get('email'),cat:f.get('cat'),station:f.get('st'),subj:f.get('subj'),desc:f.get('desc'),incident:new Date(f.get('inc')).getTime(),created:t0,done:1,ms:OFF.map((o,k)=>({n:S[k],due:t0+(o+db.off*0)*DAY,done:k<1,doneAt:k<1?t0:null})),updates:[{t:t0,by:'System',text:'Complaint registered in the prototype.'}],esc:[],fb:[]};
+c.ms.forEach((m,k)=>m.due=now()+OFF[k]*DAY);db.c.push(c);addN(c,'Registration','Complaint '+id+' registered (demo). Keep your access code safe.');log(sess?.name||c.name,'Registered '+id);save();
+$('#res').innerHTML=`<div class="card" style="margin-top:14px;border-color:var(--grn)"><h3>${t('Complaint registered (demo)')}</h3><p>${t('Complaint ID:')} <b>${id}</b><br>${t('Secure access code:')} <b>${code}</b></p><p class="mut">${t('Save these now. The code is needed to track this complaint. Not sent to any police station.')}</p><a class="btn dk" href="#track" onclick="tracked=null">${t('Track it')}</a></div>`;e.target.reset();return false},
+trk(e){e.preventDefault();const f=new FormData(e.target),c=db.c.find(x=>x.id==f.get('id').trim().toUpperCase()&&x.code==f.get('code'));
+if(!c){$('#det').innerHTML=`<p class="warn">${t('No match. Check the complaint ID and 6-digit code.')}</p>`;return false}tracked=c;log('Citizen','Viewed '+c.id);save();$('#det').innerHTML=detail(c);return false},
+open(id){tracked=db.c.find(c=>c.id==id);location.hash='track'},
+fb(id,type,txt){const c=db.c.find(x=>x.id==id);if(type=='Closure feedback'&&!txt)return;c.fb.push({t:now(),type,text:txt||(type=='Confirm'?'Confirmed latest update':type=='Dispute'?'Disputed latest update':'Review requested')});
+if(type!='Confirm'){addN(c,'Status update',type+' recorded; supervisor informed.');}log('Citizen',type+' on '+id);save();tracked=c;$('#det').innerHTML=detail(c)},
+upd(e,id){e.preventDefault();const f=new FormData(e.target),c=db.c.find(x=>x.id==id),m=cur(c);c.updates.push({t:now(),by:sess.name,text:f.get('t')});
+if(f.get('r')&&f.get('d')){m.orig=m.orig||m.due;m.delay={reason:f.get('r'),revised:new Date(f.get('d')).getTime()};m.due=m.delay.revised;addN(c,'Delay','Delay approved: '+f.get('r')+'. Revised date '+fmt(m.due)+'.')}
+if(f.get('a')=='m'){m.done=true;m.doneAt=now();c.done++;addN(c,c.done>=6?'Closure':'Status update',c.done>=6?'Complaint closed. Please share feedback.':'Moved to: '+S[c.done])}else addN(c,'Status update','New progress note added.');
+log(sess.name,'Updated '+id);save();route();return false},
+async login(e){e.preventDefault();const f=new FormData(e.target),u=db.users.find(x=>x.email==f.get('e').trim().toLowerCase());if(!u||u.pw!=await sha(f.get('p'))){say(t('Incorrect email or password.'));return false}pend=u;otp=String(100000+Math.floor(Math.random()*899999));route();return false},
+async sign(e){e.preventDefault();const f=new FormData(e.target),em=f.get('e').trim().toLowerCase();if(db.users.some(x=>x.email==em)){say(t('That email is already registered.'));return false}
+const u={name:f.get('n'),email:em,mobile:f.get('m'),role:'citizen',pw:await sha(f.get('p'))};db.users.push(u);log(u.name,'Citizen account created');save();pend=u;otp=String(100000+Math.floor(Math.random()*899999));route();return false},
+otp(e){e.preventDefault();if(new FormData(e.target).get('o')!=otp){say(t('Incorrect OTP.'));return false}const{pw,...s}=pend;sess=s;pend=null;try{localStorage.setItem('ch_sess',JSON.stringify(s))}catch(x){}log(s.name,'Logged in as '+s.role);save();location.hash=s.role=='citizen'?'dash':s.role;route();return false},
+out(){log(sess.name,'Logged out');sess=null;try{localStorage.removeItem('ch_sess')}catch(x){}save();location.hash='home';route();return false}};
+function route(){applyLang();let h=location.hash.slice(1)||'home';if(!V[h])h='home';setNav();$('#app').innerHTML=V[h]();window.scrollTo(0,0)}
+addEventListener('hashchange',route);applyLang();init();
+</script></body></html>
